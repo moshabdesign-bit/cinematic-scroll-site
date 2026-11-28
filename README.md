@@ -1,6 +1,8 @@
-# cinematic-scroll-site
+# Ultra · cinematic-scroll-site
 
-**A free Claude skill that builds high-end cinematic scroll websites with AI video.** By Mosh, [MoshMo Studio](https://www.instagram.com/moshmo.studio/).
+**Ultra is a free Claude skill that builds high-end cinematic scroll websites with AI video.** By Mosh, [MoshMo Studio](https://www.instagram.com/moshmo.studio/).
+
+📖 **Read the full article:** https://mosh-mo.vercel.app/blog/ultra-cinematic-scroll-site
 
 ![Scroll demo](images/demo.gif)
 
