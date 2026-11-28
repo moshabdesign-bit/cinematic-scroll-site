@@ -1,126 +1,126 @@
-<div dir="rtl">
+# cinematic-scroll-site
 
-# הסקיל שבונה אתרים קולנועיים ברמה הכי גבוהה
+**A free Claude skill that builds high-end cinematic scroll websites with AI video.** By Mosh, [MoshMo Studio](https://www.instagram.com/moshmo.studio/).
 
-**cinematic-scroll-site** · סקיל חינמי ל-Claude · מאת מוש, [MoshMo Studio](https://www.instagram.com/moshmo.studio/)
+![Scroll demo](images/demo.gif)
 
-אתר קולנועי נפתח בסרטון וואו, וכשגוללים הוא מספר סיפור. הסרט זז קדימה ואחורה לפי הגלילה, כמו שאתם מזיזים אותו ביד, ומראה את כל הדרך: מהרעיון הראשון ועד הרגע שהלקוח מקבל.
+*Scroll demo (English version). AI-generated visuals. [Watch the MP4](images/demo.mp4).*
 
-הסקיל **cinematic-scroll-site** בונה אתר כזה עם Claude. הוא חוקר את המותג ואת המתחרים, כותב סיפור, מייצר פריימים ומעברים, מחבר אותם לסרט אחד ובונה את העמוד, בלי קוד מסובך ובלי תוכנת אנימציה.
+A cinematic site opens on a "wow" video, and when you scroll it tells a story. The film moves forward and back with the scroll, as if you were dragging it by hand, and shows the whole journey: from the first idea to the moment the customer gets the result.
 
-כדי להראות את זה בפועל, בניתי אתר קונספט לחברת LED ונאון לאירועים. האתר נפתח בבמת פסטיבל, ובגלילה עובר דרך שרטוט, תכנון, הלחמה, חיבורים, פיקסלים, בדיקות והקמה, עד הקהל שמרים ידיים.
+This skill builds a site like that with Claude. It researches the brand and the competitors, writes the story, generates the frames and transitions on [fal.ai](https://fal.ai), stitches them into one film and builds the page. No complex code, no animation software.
 
-![8 הפרקים של הסרט](images/chapters.jpg)
-*הדמיה · נוצר ב-AI: שמונת הפריימים של הסיפור, מהשרטוט ועד הקהל.*
+To show it in practice, I built a concept site for an LED and neon events company. It opens on a festival stage, then the scroll walks through a sketch, planning, soldering, cabling, pixels, testing and the night build, all the way to the crowd with their hands up.
 
-> אתר שמספר תהליך מוכר טוב יותר מאתר שמראה רק תוצאה. הלקוח רואה כמה עבודה יש מאחורי הרגע.
+![The 8 chapters](images/chapters.jpg)
+*AI-generated visuals: the eight frames of the story, from the sketch to the crowd.*
 
----
-
-## 🧰 מה צריך לפני שמתחילים
-
-- **Claude** עם הסקיל (התקנה בסוף העמוד). הוא חוקר, כותב את הפרומפטים ובונה את העמוד.
-- **כלי לתמונות ולווידאו:** אני עבדתי עם Magnific (Nano Banana 2.1 לתמונות, Kling 2.5 לווידאו). כל כלי שיודע ליצור וידאו מפריים פתיחה ופריים סיום יעבוד.
-- **אתר קיים של העסק:** לוגו, צבעים, מוצרים, פרויקטים אמיתיים. משם מגיע כל מה שלא סרט.
-- **ffmpeg** לחיבור הסרטונים. Claude Code מריץ אותו לבד.
-- ערב אחד. רוב הזמן הולך על ההמתנה לסרטונים.
+> A site that tells a process sells better than a site that only shows a result. The customer sees how much work is behind the moment.
 
 ---
 
-## 🎬 8 השלבים, ממחקר ועד אתר שנגלל
+## 🧰 What you need
 
-1. **לחקור את המותג.** Claude קורא את האתר של העסק ושולף ממנו צבעים, לוגו, מוצרים ולקוחות. כל בחירת צבע באתר באה משם.
-2. **לבדוק את המתחרים בעולם.** הסטודיואים המובילים, כמו Moment Factory ו-UVA, שמים את הפרויקט במרכז ומעט ממשק. המסקנה: העבודה היא הגיבורה, לא העיצוב.
-3. **לכתוב סיפור של 8 פרקים.** כל פרק הוא פריים אחד, וכל שני פריימים צריכים להתחבר בתנועת מצלמה אחת.
-4. **לייצר 8 פריימים באותו סגנון.** אותו סיום לכל פרומפט: צילום קולנועי, שחור עמוק, צבע הדגשה אחד מהמותג. מאשרים את הפריימים לפני שמוציאים שקל על וידאו.
-5. **לייצר 7 מעברים.** כל מעבר הוא סרטון של 5 שניות מפריים אחד לבא אחריו. המעבר הכי חזק: זום מהפיקסלים החוצה עד קיר ה-LED באולם ריק.
-6. **לחבר לסרט אחד.** 7 מעברים הופכים לסרט של 35 שניות שמקודד עם פריים מפתח כל 4 פריימים, כדי שהדפדפן יוכל לקפוץ קדימה ואחורה בלי להיתקע.
-7. **לבנות עמוד שהגלילה שלו מזיזה את הסרט.** הסרט קבוע ברקע, והמיקום של הגלילה קובע איזו שנייה מוצגת. עליו עולה טקסט קצר לכל פרק, ופס בצד מראה באיזה פרק אתם.
-8. **לעטוף בוואו ובתוכן אמיתי.** סרטון פתיחה בלולאה, סיום עם עוד רגעי וואו (חתונה, כנס), ואחריהם האתר עצמו: מוצרים, פרויקטים, לקוחות, אודות וצור קשר, הכל מהאתר האמיתי של העסק.
-
-![רגעי הסיום](images/finale.jpg)
-*הדמיה · נוצר ב-AI: שני רגעי הסיום, חתונה וכנס, כל אחד כסרטון בלולאה.*
-
-**העיקרון:** ה-AI מייצר את האווירה. העובדות, המוצרים והלקוחות באים רק מהעסק.
+- **Claude** with this skill (install at the bottom). It researches, writes the prompts and builds the page.
+- **A [fal.ai](https://fal.ai) account** for images and video. `fal-ai/nano-banana` for frames, `fal-ai/kling-video/v2.5-turbo/pro/image-to-video` for transitions (it takes a start frame and an end frame).
+- **The business's existing site:** logo, colors, products, real projects. Everything that is not the film comes from there.
+- **ffmpeg** to stitch the clips. Claude Code runs it for you.
+- One evening. Most of the time is waiting for video.
 
 ---
 
-## 💬 פרומפטים להעתקה
+## 🎬 The 8 steps
 
-**להתחיל (ב-Claude, עם הסקיל):**
+1. **Research the brand.** Claude reads the business's site and pulls the colors, logo, products and clients. Every color on the page comes from there.
+2. **Scan the best competitors worldwide.** Leading studios like Moment Factory and UVA put the work at the center with very little UI. Takeaway: the work is the hero, not the design.
+3. **Write an 8-chapter story.** Each chapter is one frame, and every pair of frames must connect with one camera move.
+4. **Generate 8 frames in one style.** The same suffix on every prompt: cinematic still, deep blacks, one accent color from the brand. Approve the frames before spending anything on video.
+5. **Generate 7 transitions.** Each is a 5-second clip from one frame to the next. The strongest one: zooming out from the pixels to the LED wall in an empty hall.
+6. **Stitch one film.** 7 transitions become a 35-second film, encoded with a keyframe every 4 frames so the browser can seek back and forth without stalling.
+7. **Build a page whose scroll drives the film.** The film sits fixed in the background and the scroll position picks the second on screen. A short text card for each chapter fades in over it, and a side rail shows where you are.
+8. **Wrap it in wow and real content.** A looping opening video, a closing with more wow moments (a wedding, a conference), then the site itself: products, projects, clients, about and contact, all from the business's real site.
+
+![Closing moments](images/finale.jpg)
+*AI-generated visuals: the two closing moments, a wedding and a conference, each a looping video.*
+
+**The principle:** AI makes the atmosphere. Facts, products and clients come only from the business.
+
+---
+
+## 💬 Prompts to copy
+
+**Start (in Claude, with the skill):**
 ```
-תבנה אתר גלילה קולנועי ל[שם העסק] לפי הסקיל cinematic-scroll-site. האתר שלהם: [כתובת]. תתחיל ממחקר מותג ומתחרים, ותציע 8 פרקים לסיפור.
+Build a cinematic scroll site for [business name] using the cinematic-scroll-site skill. Their site: [URL]. Start with brand and competitor research, then propose 8 chapters for the story.
 ```
 
-**פריים (תבנית):**
+**Frame (template):**
 ```
-Cinematic film still, photorealistic. [מה רואים בפרק]. Deep black shadows, single accent color ([צבע המותג]), ARRI Alexa look, no text, no logos.
-```
-
-**מעבר בין שני פריימים (פריים פתיחה + פריים סיום):**
-```
-One continuous smooth camera move: [מה קורה בדרך, מהפריים הראשון לשני]. Cinematic, slow, seamless, no cuts.
+Cinematic film still, photorealistic. [what we see in this chapter]. Deep black shadows, single accent color ([brand hex]), ARRI Alexa look, no text, no logos.
 ```
 
-**סרטון וואו בלולאה (אותו פריים כפתיחה וכסיום):**
+**Transition between two frames (start frame + end frame):**
 ```
-Seamless loop: [מה זז בתמונה]. Camera returns to the starting framing at the end. Cinematic, no cuts, no text.
+One continuous smooth camera move: [what happens on the way from the first frame to the second]. Cinematic, slow, seamless, no cuts.
+```
+
+**Looping wow video (same frame as start and end):**
+```
+Seamless loop: [what moves in the image]. Camera returns to the starting framing at the end. Cinematic, no cuts, no text.
 ```
 
 ---
 
-## 💰 כמה זה עלה בפועל
+## 💰 What it costs on fal.ai
 
-כל האתר עלה 4,290 קרדיטים ב-Magnific. רוב הכסף הולך על וידאו, ולכן מאשרים פריימים לפני שמזמינים סרטונים.
+The whole site is 11 images and 55 seconds of video. At current fal.ai prices:
 
-| מה | כמה | קרדיטים |
+| What | Count | Approx. cost |
 | --- | --- | --- |
-| מעברי וידאו, 5 שניות, Kling 2.5 1080p | 7 | 2,275 |
-| סרטון פתיחה, 10 שניות | 1 | 650 |
-| סרטוני סיום (חתונה, כנס), 5 שניות | 2 | 650 |
-| פריימים, Nano Banana 2.1 2K | 11 | 715 |
-| **סה״כ** | | **4,290** |
+| Transitions, 5 s, Kling 2.5 Turbo Pro | 7 (35 s) | $2.45 |
+| Opening loop, 10 s | 1 | $0.70 |
+| Closing loops, 5 s | 2 | $0.70 |
+| Frames, Nano Banana | 11 | $0.44 |
+| **Total** | | **≈ $4.30** |
 
-המחיר בשקלים תלוי במסלול שלכם. שימו לב: המסלול הלא מוגבל של Magnific לא חל כשמייצרים דרך Claude, רק באתר שלהם.
-
----
-
-## 🔎 האותיות הקטנות
-
-- **מסמנים כל תמונת AI.** באתר הקונספט כל הסרט מסומן "הדמיה · נוצר ב-AI". הפרויקטים והמוצרים הם של העסק, מהאתר שלו.
-- **זה אתר קונספט.** בניתי אותו כהצעה, לא בהזמנה של החברה. לפני שאתר כזה עולה לאוויר צריך אישור של העסק.
-- **בטלפון הגלילה פחות חלקה.** דפדפנים בנייד מזיזים וידאו פחות טוב. הפתרון: רצף תמונות במקום סרט.
-- **האתר כבד.** כמה סרטונים בדף אחד. כדאי להפעיל סרטון רק כשהוא נכנס למסך.
-- **לא כל מעבר יוצא טוב בפעם הראשונה.** מעברים שמחברים סצנות רחוקות קשים יותר ממעברים של זום או משיכה אחורה.
+Prices change: check them on fal.ai before you start. Most of the cost is video, so approve the frames first.
 
 ---
 
-## ❓ שאלות נפוצות
+## 🔎 The fine print
 
-**צריך לדעת לתכנת?**
-לא. Claude כותב את העמוד ומחבר את הסרט. אתם מאשרים פריימים וסרטונים.
-
-**זה מתאים רק לחברות אירועים?**
-לא. כל עסק עם תהליך שכדאי להראות: קפה מהפול עד הכוס, רהיט מהסקיצה עד הסלון, בית מהיסודות עד המפתח.
-
-**אפשר להשתמש בכלי וידאו אחר?**
-כן. צריך כלי שמקבל פריים פתיחה ופריים סיום.
+- **Label every AI image.** On the concept site the whole film is marked "AI-generated visuals". Projects and products are the business's own, from its site.
+- **It is a concept.** I built it as a proposal, not as a commission. A site like this goes live only with the business's approval.
+- **Scrolling is less smooth on phones.** Mobile browsers seek video less well. The fix: an image sequence instead of a film.
+- **The page is heavy.** Several videos on one page. Play each one only when it is on screen.
+- **Not every transition works on the first try.** Jumps between distant scenes are harder than zooms or pull-backs.
 
 ---
 
-## 📥 התקנה
+## ❓ FAQ
 
-**[⬇️ להורדת הסקיל (zip)](cinematic-scroll-site.zip)** · או [לקריאת הקובץ](skill/cinematic-scroll-site/SKILL.md)
+**Do I need to code?**
+No. Claude writes the page and stitches the film. You approve frames and clips.
 
-**ב-Claude Code:** מעתיקים את התיקייה `cinematic-scroll-site` אל `~/.claude/skills/`.
+**Is it only for event companies?**
+No. Any business with a process worth showing: coffee from bean to cup, furniture from sketch to living room, a house from foundations to keys.
+
+**Can I use another video tool?**
+Yes. You need one that takes a start frame and an end frame.
+
+---
+
+## 📥 Install
+
+**[⬇️ Download the skill (zip)](cinematic-scroll-site.zip)** · or [read SKILL.md](skill/cinematic-scroll-site/SKILL.md)
+
+**Claude Code:**
 ```bash
 mkdir -p ~/.claude/skills && cd ~/.claude/skills && curl -L -o css.zip https://github.com/moshabdesign-bit/cinematic-scroll-site/raw/main/cinematic-scroll-site.zip && unzip -o css.zip && rm css.zip
 ```
 
-**ב-Claude באתר או באפליקציה:** בהגדרות, באזור הסקילים, מעלים את ה-zip.
+**Claude on the web or app:** Settings → Skills → upload the zip.
 
-> **הבהרה:** המדריך והסקיל נועדו ללמידה. אין הבטחה לתוצאה, והעלויות בכלים עלולות להשתנות. החברה שהאתר נבנה בשבילה לא קשורה למאמר הזה.
+> **Disclaimer:** this guide and skill are for learning. No results are promised, and tool prices may change. The company the concept site was built for is not affiliated with this article.
 
-**רוצים אתר כזה לעסק שלכם?** [כתבו לי בוואטסאפ](https://wa.me/972506358824) · [@moshmo.studio](https://www.instagram.com/moshmo.studio/)
-
-</div>
+**Want a site like this for your business?** [WhatsApp me](https://wa.me/972506358824) · [@moshmo.studio](https://www.instagram.com/moshmo.studio/)
