@@ -2,8 +2,6 @@
 
 **A free Claude skill that builds high-end cinematic scroll websites with AI video.** By Mosh, [MoshMo Studio](https://www.instagram.com/moshmo.studio/).
 
-📖 **Read the full article (English / עברית):** https://moshabdesign-bit.github.io/cinematic-scroll-site/
-
 ![Scroll demo](images/demo.gif)
 
 *Scroll demo (English version). AI-generated visuals. [Watch the MP4](images/demo.mp4).*
