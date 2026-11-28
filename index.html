@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הסקיל שבונה אתרים קולנועיים | MoshMo Studio</title>
+<meta name="description" content="סקיל חינמי ל-Claude שבונה אתר גלילה קולנועי עם וידאו AI מ-fal.ai. מדריך מלא, פרומפטים ועלויות.">
+<meta property="og:title" content="The skill that builds cinematic websites">
+<meta property="og:description" content="A free Claude skill: cinematic scroll websites with AI video from fal.ai. Full guide, prompts and costs.">
+<meta property="og:image" content="https://moshabdesign-bit.github.io/cinematic-scroll-site/images/chapters.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Editorial article: one column of text, wide media breaks; MoshMo brand ink/cream/orange. */
+:root{--ink:#111114;--panel:#1A1A1F;--line:#2B2B31;--cream:#F4F0E8;--mute:#A8A39A;--orange:#FF592E;
+--display:"Heebo","Space Grotesk",sans-serif;--num:"Space Grotesk","Heebo",sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--display);font-size:18px;line-height:1.7;
+padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--cream)}a:hover{color:var(--orange)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.top{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding-block:22px;gap:16px}
+.brand{font-family:var(--num);font-weight:700;letter-spacing:.02em;text-decoration:none}.brand span{color:var(--orange)}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:7px 14px;font-family:var(--mono);font-size:13px;color:var(--mute)}
+.lang button[aria-pressed="true"]{background:var(--cream);color:var(--ink)}
+article{max-width:760px;margin:0 auto;padding-block:40px 80px}
+.kicker{font-family:var(--mono);font-size:13px;color:var(--orange);letter-spacing:.12em;text-transform:uppercase}
+h1{font-weight:900;font-size:clamp(40px,7vw,72px);line-height:1.02;margin:14px 0 18px;text-wrap:balance}
+.lede{font-size:21px;color:#DCD6CC;margin:0 0 28px}
+.meta{font-family:var(--mono);font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 18px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+h2{font-weight:900;font-size:clamp(28px,4vw,38px);line-height:1.15;margin:64px 0 16px;text-wrap:balance}
+p{margin:0 0 16px}
+.wide{--w:min(1100px,calc(100vw - 32px));width:var(--w);margin-block:36px;margin-inline:calc((100% - var(--w)) / 2)}
+.wide video,.wide img{width:100%;display:block;border-radius:6px;background:#000}
+figcaption{font-family:var(--mono);font-size:12.5px;color:var(--mute);margin-top:10px}
+blockquote{margin:30px 0;padding:6px 20px;border-inline-start:3px solid var(--orange);font-size:23px;font-weight:700;line-height:1.4}
+ul,ol{padding-inline-start:22px;margin:0 0 16px}li{margin-bottom:10px}
+li::marker{color:var(--orange);font-family:var(--num);font-weight:700}
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;padding-block:14px;border-bottom:1px solid var(--line);margin:0}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--num);font-weight:700;color:var(--orange);padding-top:2px}
+.steps b{display:block}
+.tbl{overflow-x:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:start}
+th{font-family:var(--mono);font-size:12.5px;color:var(--mute);font-weight:500;letter-spacing:.06em}
+td.n{font-family:var(--num);font-weight:700;white-space:nowrap}
+tr.total td{border-bottom:0;color:var(--orange);font-size:20px}
+.note{font-size:15px;color:var(--mute)}
+.code{position:relative;margin:10px 0 22px}
+.code pre{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:42px 18px 16px;overflow-x:auto;font-family:var(--mono);font-size:14px;line-height:1.6;white-space:pre-wrap;unicode-bidi:plaintext;text-align:start}
+.copy{position:absolute;top:8px;left:8px;background:var(--cream);color:var(--ink);font-family:var(--mono);font-size:12px;padding:5px 10px;border-radius:4px;border:0;cursor:pointer}
+.plabel{font-weight:700;margin-top:22px}
+.cta{margin-top:56px;background:var(--orange);color:var(--ink);border-radius:8px;padding:30px 28px}
+.cta h2{margin:0 0 8px;color:var(--ink)}
+.cta p{margin:0 0 18px;font-size:19px}
+.kw{font-family:var(--num);font-weight:700;background:var(--ink);color:var(--cream);padding:2px 10px;border-radius:4px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:4px;text-decoration:none;font-weight:700;background:var(--ink);color:var(--cream)}
+.btn.alt{background:transparent;border:2px solid var(--ink);color:var(--ink)}
+.btn:hover{color:var(--orange)}
+.fine{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin-top:56px;padding-top:20px}
+[hidden]{display:none!important}
+@media (max-width:600px){body{font-size:17px}.lede{font-size:19px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://www.instagram.com/moshmo.studio/">MOSHMO<span>.</span>STUDIO</a>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-l="he" aria-pressed="true">עברית</button>
+    <button type="button" data-l="en" aria-pressed="false">English</button>
+  </div>
+</header>
+
+<!-- ===================== HEBREW ===================== -->
+<article lang="he" dir="rtl" data-lang="he">
+  <div class="kicker">Claude · סקיל חינמי · cinematic-scroll-site</div>
+  <h1>הסקיל שבונה אתרים קולנועיים ברמה הכי גבוהה</h1>
+  <p class="lede">אתר שנפתח בסרטון וואו, וכשגוללים הסרט זז איתכם: מהרעיון הראשון ועד הרגע שהלקוח מקבל. 11 תמונות, 55 שניות וידאו, בערך 4.30 דולר.</p>
+  <div class="meta"><span>מאת מוש · MoshMo Studio</span><span>28.11.2026</span><span>קריאה: 6 דק׳</span></div>
+
+  <figure class="wide">
+    <video src="images/demo.mp4" poster="images/chapters.jpg" controls muted playsinline loop preload="metadata"></video>
+    <figcaption>הדגמת גלילה (גרסה באנגלית). כל הוויזואלים נוצרו ב-AI.</figcaption>
+  </figure>
+
+  <p>אתר קולנועי נפתח בסרטון וואו, וכשגוללים הוא מספר סיפור. הסרט זז קדימה ואחורה לפי הגלילה, כמו שאתם מזיזים אותו ביד.</p>
+  <p>הסקיל <b>cinematic-scroll-site</b> בונה אתר כזה עם Claude. הוא חוקר את המותג ואת המתחרים, כותב סיפור, מייצר פריימים ומעברים ב-fal.ai, מחבר אותם לסרט אחד ובונה את העמוד. בלי קוד מסובך ובלי תוכנת אנימציה.</p>
+  <p>כדי להראות את זה בפועל, בניתי אתר קונספט לחברת LED ונאון לאירועים. הוא נפתח בבמת פסטיבל, ובגלילה עובר דרך שרטוט, תכנון, הלחמה, חיבורים, פיקסלים, בדיקות והקמה, עד הקהל שמרים ידיים.</p>
+  <blockquote>אתר שמספר תהליך מוכר טוב יותר מאתר שמראה רק תוצאה.</blockquote>
+
+  <h2>מה צריך לפני שמתחילים</h2>
+  <ul>
+    <li><b>Claude</b> עם הסקיל (הוראות בסוף).</li>
+    <li><b>חשבון ב-fal.ai:</b> Nano Banana לתמונות, Kling 2.5 Turbo Pro לווידאו, שמקבל פריים פתיחה ופריים סיום.</li>
+    <li><b>האתר הקיים של העסק:</b> לוגו, צבעים, מוצרים ופרויקטים אמיתיים. כל מה שלא סרט מגיע משם.</li>
+    <li><b>ffmpeg</b> לחיבור הסרטונים. Claude Code מריץ אותו לבד.</li>
+    <li>ערב אחד. רוב הזמן הולך על המתנה לסרטונים.</li>
+  </ul>
+
+  <h2>8 השלבים</h2>
+  <ol class="steps">
+    <li><span><b>לחקור את המותג.</b>Claude קורא את האתר של העסק ושולף צבעים, לוגו, מוצרים ולקוחות.</span></li>
+    <li><span><b>לבדוק את המתחרים בעולם.</b>הסטודיואים המובילים שמים את העבודה במרכז ומעט ממשק.</span></li>
+    <li><span><b>לכתוב סיפור של 8 פרקים.</b>כל פרק הוא פריים אחד, וכל שני פריימים מתחברים בתנועת מצלמה אחת.</span></li>
+    <li><span><b>לייצר 8 פריימים באותו סגנון.</b>מאשרים אותם לפני שמוציאים שקל על וידאו.</span></li>
+    <li><span><b>לייצר 7 מעברים.</b>סרטון של 5 שניות מכל פריים לבא אחריו.</span></li>
+    <li><span><b>לחבר לסרט אחד.</b>35 שניות, עם פריים מפתח כל 4 פריימים כדי שהגלילה תהיה חלקה.</span></li>
+    <li><span><b>לבנות עמוד שהגלילה שלו מזיזה את הסרט.</b>טקסט קצר לכל פרק ופס שמראה איפה אתם.</span></li>
+    <li><span><b>לעטוף בוואו ובתוכן אמיתי.</b>פתיחה בלולאה, סיום עם חתונה וכנס, ואז מוצרים, פרויקטים, לקוחות וצור קשר מהאתר האמיתי.</span></li>
+  </ol>
+
+  <figure class="wide">
+    <img src="images/chapters.jpg" alt="שמונת הפריימים של הסיפור, מהשרטוט ועד הקהל" loading="lazy">
+    <figcaption>שמונת הפרקים. הדמיה · נוצר ב-AI.</figcaption>
+  </figure>
+
+  <h2>כמה זה עולה ב-fal.ai</h2>
+  <p>במחירים של היום. רוב הכסף הולך על וידאו, ולכן מאשרים פריימים קודם.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>מה</th><th>מודל</th><th>כמות</th><th>בערך</th></tr></thead>
+    <tbody>
+      <tr><td>מעברים, 5 שניות</td><td>Kling 2.5 Turbo Pro</td><td class="n">7 (35 ש׳)</td><td class="n">$2.45</td></tr>
+      <tr><td>סרטון פתיחה בלולאה</td><td>Kling 2.5 Turbo Pro</td><td class="n">1 (10 ש׳)</td><td class="n">$0.70</td></tr>
+      <tr><td>סרטוני סיום בלולאה</td><td>Kling 2.5 Turbo Pro</td><td class="n">2 (10 ש׳)</td><td class="n">$0.70</td></tr>
+      <tr><td>פריימים</td><td>Nano Banana</td><td class="n">11</td><td class="n">$0.44</td></tr>
+      <tr class="total"><td>סה״כ</td><td></td><td></td><td class="n">≈ $4.30</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">וידאו: $0.07 לשנייה. תמונה: בערך $0.04. המחירים משתנים, אז כדאי לבדוק ב-fal.ai לפני שמתחילים.</p>
+
+  <h2>פרומפטים להעתקה</h2>
+  <p class="plabel">להתחיל (ב-Claude, עם הסקיל)</p>
+  <div class="code"><button class="copy" type="button">העתקה</button><pre>תבנה אתר גלילה קולנועי ל[שם העסק] לפי הסקיל cinematic-scroll-site. האתר שלהם: [כתובת]. תתחיל ממחקר מותג ומתחרים, ותציע 8 פרקים לסיפור.</pre></div>
+  <p class="plabel">פריים</p>
+  <div class="code"><button class="copy" type="button">העתקה</button><pre>Cinematic film still, photorealistic. [what we see]. Deep black shadows, single accent color ([brand hex]), ARRI Alexa look, no text, no logos.</pre></div>
+  <p class="plabel">מעבר בין שני פריימים</p>
+  <div class="code"><button class="copy" type="button">העתקה</button><pre>One continuous smooth camera move: [what happens from the first frame to the second]. Cinematic, slow, seamless, no cuts.</pre></div>
+  <p class="plabel">סרטון וואו בלולאה</p>
+  <div class="code"><button class="copy" type="button">העתקה</button><pre>Seamless loop: [what moves]. Camera returns to the starting framing at the end. Cinematic, no cuts, no text.</pre></div>
+
+  <figure class="wide">
+    <img src="images/finale.jpg" alt="רגעי הסיום: חתונה וכנס" loading="lazy">
+    <figcaption>רגעי הסיום, כל אחד סרטון בלולאה. הדמיה · נוצר ב-AI.</figcaption>
+  </figure>
+
+  <h2>האותיות הקטנות</h2>
+  <ul>
+    <li><b>מסמנים כל תמונת AI.</b> הפרויקטים והמוצרים הם של העסק, מהאתר שלו.</li>
+    <li><b>זה אתר קונספט.</b> אתר כזה עולה לאוויר רק עם אישור של העסק.</li>
+    <li><b>בטלפון הגלילה פחות חלקה.</b> הפתרון: רצף תמונות במקום סרט.</li>
+    <li><b>האתר כבד.</b> כדאי להפעיל כל סרטון רק כשהוא נכנס למסך.</li>
+    <li><b>לא כל מעבר יוצא טוב בפעם הראשונה.</b> זום ומשיכה אחורה עובדים הכי טוב.</li>
+  </ul>
+
+  <h2>שאלות נפוצות</h2>
+  <p><b>צריך לדעת לתכנת?</b> לא. Claude כותב את העמוד ומחבר את הסרט. אתם מאשרים.</p>
+  <p><b>זה רק לחברות אירועים?</b> לא. כל עסק עם תהליך: קפה מהפול עד הכוס, רהיט מהסקיצה עד הסלון, בית מהיסודות עד המפתח.</p>
+  <p><b>אפשר כלי וידאו אחר?</b> כן. צריך כלי שמקבל פריים פתיחה ופריים סיום.</p>
+
+  <section class="cta">
+    <h2>רוצים את הסקיל?</h2>
+    <p>כתבו <span class="kw">גלילה</span> בתגובות לריל באינסטגרם, ואשלח לכם אותו בהודעה. או הורידו ישירות:</p>
+    <div class="btns">
+      <a class="btn" href="https://github.com/moshabdesign-bit/cinematic-scroll-site">הסקיל ב-GitHub</a>
+      <a class="btn alt" href="https://www.instagram.com/moshmo.studio/">@moshmo.studio</a>
+    </div>
+  </section>
+  <p class="fine">המדריך והסקיל נועדו ללמידה. אין הבטחה לתוצאה, והמחירים בכלים עלולים להשתנות. החברה שאתר הקונספט נבנה בשבילה לא קשורה למאמר. רוצים אתר כזה לעסק שלכם? וואטסאפ: <span style="user-select:all">050-635-8824</span></p>
+</article>
+
+<!-- ===================== ENGLISH ===================== -->
+<article lang="en" dir="ltr" data-lang="en" hidden>
+  <div class="kicker">Claude · free skill · cinematic-scroll-site</div>
+  <h1>The skill that builds high-end cinematic websites</h1>
+  <p class="lede">A site that opens on a wow video, and when you scroll, the film moves with you: from the first idea to the moment the customer gets the result. 11 images, 55 seconds of video, about $4.30.</p>
+  <div class="meta"><span>By Mosh · MoshMo Studio</span><span>Nov 28, 2026</span><span>6 min read</span></div>
+
+  <figure class="wide">
+    <video src="images/demo.mp4" poster="images/chapters.jpg" controls muted playsinline loop preload="metadata"></video>
+    <figcaption>Scroll demo. All visuals are AI-generated.</figcaption>
+  </figure>
+
+  <p>A cinematic site opens on a wow video, and when you scroll it tells a story. The film moves forward and back with the scroll, as if you were dragging it by hand.</p>
+  <p>The <b>cinematic-scroll-site</b> skill builds a site like that with Claude. It researches the brand and the competitors, writes the story, generates frames and transitions on fal.ai, stitches them into one film and builds the page. No complex code, no animation software.</p>
+  <p>To show it in practice, I built a concept site for an LED and neon events company. It opens on a festival stage, then the scroll walks through a sketch, planning, soldering, cabling, pixels, testing and the night build, to the crowd with their hands up.</p>
+  <blockquote>A site that tells a process sells better than a site that only shows a result.</blockquote>
+
+  <h2>What you need</h2>
+  <ul>
+    <li><b>Claude</b> with the skill (install below).</li>
+    <li><b>A fal.ai account:</b> Nano Banana for images, Kling 2.5 Turbo Pro for video, which takes a start frame and an end frame.</li>
+    <li><b>The business's existing site:</b> logo, colors, real products and projects. Everything that is not the film comes from there.</li>
+    <li><b>ffmpeg</b> to stitch the clips. Claude Code runs it for you.</li>
+    <li>One evening. Most of it is waiting for video.</li>
+  </ul>
+
+  <h2>The 8 steps</h2>
+  <ol class="steps">
+    <li><span><b>Research the brand.</b>Claude reads the business's site and pulls colors, logo, products and clients.</span></li>
+    <li><span><b>Scan the best competitors worldwide.</b>Leading studios put the work at the center with very little UI.</span></li>
+    <li><span><b>Write an 8-chapter story.</b>One frame per chapter; every pair of frames connects with one camera move.</span></li>
+    <li><span><b>Generate 8 frames in one style.</b>Approve them before spending anything on video.</span></li>
+    <li><span><b>Generate 7 transitions.</b>A 5-second clip from each frame to the next.</span></li>
+    <li><span><b>Stitch one film.</b>35 seconds, a keyframe every 4 frames so scrolling stays smooth.</span></li>
+    <li><span><b>Build a page whose scroll drives the film.</b>A short card per chapter and a rail that shows where you are.</span></li>
+    <li><span><b>Wrap it in wow and real content.</b>A looping opener, a wedding and a conference to close, then products, projects, clients and contact from the real site.</span></li>
+  </ol>
+
+  <figure class="wide">
+    <img src="images/chapters.jpg" alt="The eight frames of the story, from the sketch to the crowd" loading="lazy">
+    <figcaption>The eight chapters. AI-generated visuals.</figcaption>
+  </figure>
+
+  <h2>What it costs on fal.ai</h2>
+  <p>At today's prices. Most of the money is video, so approve the frames first.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>What</th><th>Model</th><th>Count</th><th>Approx.</th></tr></thead>
+    <tbody>
+      <tr><td>Transitions, 5 s</td><td>Kling 2.5 Turbo Pro</td><td class="n">7 (35 s)</td><td class="n">$2.45</td></tr>
+      <tr><td>Opening loop</td><td>Kling 2.5 Turbo Pro</td><td class="n">1 (10 s)</td><td class="n">$0.70</td></tr>
+      <tr><td>Closing loops</td><td>Kling 2.5 Turbo Pro</td><td class="n">2 (10 s)</td><td class="n">$0.70</td></tr>
+      <tr><td>Frames</td><td>Nano Banana</td><td class="n">11</td><td class="n">$0.44</td></tr>
+      <tr class="total"><td>Total</td><td></td><td></td><td class="n">≈ $4.30</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Video: $0.07 per second. Image: about $0.04. Prices change, so check fal.ai before you start.</p>
+
+  <h2>Prompts to copy</h2>
+  <p class="plabel">Start (in Claude, with the skill)</p>
+  <div class="code"><button class="copy" type="button">Copy</button><pre>Build a cinematic scroll site for [business name] using the cinematic-scroll-site skill. Their site: [URL]. Start with brand and competitor research, then propose 8 chapters for the story.</pre></div>
+  <p class="plabel">Frame</p>
+  <div class="code"><button class="copy" type="button">Copy</button><pre>Cinematic film still, photorealistic. [what we see]. Deep black shadows, single accent color ([brand hex]), ARRI Alexa look, no text, no logos.</pre></div>
+  <p class="plabel">Transition between two frames</p>
+  <div class="code"><button class="copy" type="button">Copy</button><pre>One continuous smooth camera move: [what happens from the first frame to the second]. Cinematic, slow, seamless, no cuts.</pre></div>
+  <p class="plabel">Looping wow video</p>
+  <div class="code"><button class="copy" type="button">Copy</button><pre>Seamless loop: [what moves]. Camera returns to the starting framing at the end. Cinematic, no cuts, no text.</pre></div>
+
+  <figure class="wide">
+    <img src="images/finale.jpg" alt="Closing moments: a wedding and a conference" loading="lazy">
+    <figcaption>The closing moments, each a looping video. AI-generated visuals.</figcaption>
+  </figure>
+
+  <h2>The fine print</h2>
+  <ul>
+    <li><b>Label every AI image.</b> Projects and products are the business's own, from its site.</li>
+    <li><b>It is a concept.</b> A site like this goes live only with the business's approval.</li>
+    <li><b>Scrolling is less smooth on phones.</b> The fix: an image sequence instead of a film.</li>
+    <li><b>The page is heavy.</b> Play each video only when it is on screen.</li>
+    <li><b>Not every transition works first time.</b> Zooms and pull-backs work best.</li>
+  </ul>
+
+  <h2>FAQ</h2>
+  <p><b>Do I need to code?</b> No. Claude writes the page and stitches the film. You approve.</p>
+  <p><b>Only for event companies?</b> No. Any business with a process: coffee from bean to cup, furniture from sketch to living room, a house from foundations to keys.</p>
+  <p><b>Another video tool?</b> Yes, as long as it takes a start frame and an end frame.</p>
+
+  <section class="cta">
+    <h2>Get the skill</h2>
+    <p>Free on GitHub, with SKILL.md, a zip and install steps.</p>
+    <div class="btns">
+      <a class="btn" href="https://github.com/moshabdesign-bit/cinematic-scroll-site">Get it on GitHub</a>
+      <a class="btn alt" href="https://www.instagram.com/moshmo.studio/">@moshmo.studio</a>
+    </div>
+  </section>
+  <p class="fine">This guide and skill are for learning. No results are promised, and tool prices may change. The company the concept site was built for is not affiliated with this article.</p>
+</article>
+
+<script>
+(function(){
+  const btns=[...document.querySelectorAll('.lang button')], arts=[...document.querySelectorAll('article')];
+  function set(l){arts.forEach(a=>a.hidden=a.dataset.lang!==l);btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+    document.documentElement.lang=l;document.documentElement.dir=l==='he'?'rtl':'ltr';
+    document.title=l==='he'?'הסקיל שבונה אתרים קולנועיים | MoshMo Studio':'The skill that builds cinematic websites | MoshMo Studio';
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  btns.forEach(b=>b.addEventListener('click',()=>{set(b.dataset.l);history.replaceState(null,'','#'+b.dataset.l)}));
+  let init=location.hash==='#en'?'en':location.hash==='#he'?'he':null;
+  if(!init){try{init=localStorage.getItem('lang')}catch(e){}}
+  set(init||'he');
+  document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
+    const t=b.nextElementSibling.textContent, lbl=b.textContent;
+    const done=()=>{b.textContent=document.documentElement.lang==='he'?'הועתק':'Copied';setTimeout(()=>b.textContent=lbl,1400)};
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(done).catch(()=>{const r=document.createRange();r.selectNodeContents(b.nextElementSibling);getSelection().removeAllRanges();getSelection().addRange(r)})}
+  }));
+})();
+</script>
+</body>
+</html>
